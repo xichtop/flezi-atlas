@@ -496,6 +496,67 @@ pre code{font:inherit;background:none;color:inherit}.token.comment{color:#6a9955
 .rag-compare-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:620px){.rag-compare-three{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="study-progress-css">
+/* Learning progress tracker: dashboard, per-subject/module counters, quick check per topic. */
+.progress-panel{margin:0 0 28px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:18px 20px 16px;animation:arrive .55s var(--ease) both}
+.pp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.pp-head h2{margin:4px 0 0;font:400 22px/1.2 var(--serif);letter-spacing:-.02em}
+.pp-score{text-align:right;white-space:nowrap}
+.pp-big{display:block;font:400 38px/1 var(--serif);color:var(--red);font-variant-numeric:lining-nums tabular-nums}
+.pp-sub{font:11px var(--mono);color:var(--muted)}
+.pp-bar{height:8px;border-radius:99px;background:#efe9e4;overflow:hidden}
+.pp-bar>i{display:block;height:100%;width:0;background:var(--study-green,#3f7d58);border-radius:inherit;transition:width .5s var(--ease)}
+.pp-levels{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:14px 0 16px}
+.pp-level{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center}
+.pp-level b{font:600 11px var(--mono);color:var(--red)}
+.pp-level .pp-bar{height:5px}
+.pp-level span{font:11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.pp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pp-actions .study-button{min-height:34px}
+.study-button.pp-continue{background:var(--red);border-color:var(--red);color:#fff;display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;max-width:100%}
+.study-button.pp-continue:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.pp-continue small{font-weight:400;font-size:11px;opacity:.85;max-width:34ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-done{font:600 12px var(--sans);color:var(--study-green,#3f7d58)}
+.pp-note{margin-left:auto;font:10px var(--mono);color:var(--muted)}
+/* Subject + module counters */
+.curriculum-topic>summary{grid-template-columns:25px minmax(0,1fr) auto 18px}
+.subject-bar{display:block;height:3px;margin-top:7px;border-radius:99px;background:#f0eae5;overflow:hidden;max-width:220px}
+.subject-bar>i{display:block;height:100%;width:0;background:var(--study-green,#3f7d58);transition:width .5s var(--ease)}
+.curriculum-topic.subject-done .lesson-count{color:var(--study-green,#3f7d58);font-weight:600}
+.module-progress{margin-left:8px;font:500 10px var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
+.module-progress.is-done{color:var(--study-green,#3f7d58)}
+/* Quick check button replaces the decorative dot in each topic row */
+html.progress-ready .topic-article>summary{grid-template-columns:26px minmax(0,1fr) 17px}
+html.progress-ready .topic-article>summary .term-dot{display:none}
+.progress-check{display:grid;place-items:center;width:32px;height:32px;margin:-6px -3px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
+.progress-check:before,.progress-check:after{content:"";grid-area:1/1;box-sizing:border-box}
+.progress-check:before{width:17px;height:17px;border:1.5px solid #c9b5b2;border-radius:50%;background:#fff;transition:background .2s,border-color .2s}
+.progress-check:after{width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);opacity:0;transition:opacity .2s}
+.progress-check:hover:before{border-color:var(--study-green,#3f7d58)}
+.topic-read>.topic-article>summary .progress-check:before{background:var(--study-green,#3f7d58);border-color:var(--study-green,#3f7d58)}
+.topic-read>.topic-article>summary .progress-check:after{opacity:1}
+.topic-read>.topic-article>summary .topic-title{color:var(--muted)}
+.topic-read>.topic-article[open]>summary .topic-title{color:inherit}
+/* Export / import dialog */
+.pp-dialog{width:min(520px,calc(100vw - 28px));border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface);color:var(--text);box-shadow:0 18px 60px #2a1a1430}
+.pp-dialog::backdrop{background:#1f171433}
+.pp-dialog h3{margin:0 0 6px;font:400 20px/1.25 var(--serif)}
+.pp-dialog p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.pp-dialog textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:7px;padding:9px;font:12px/1.4 var(--mono);color:var(--text);background:var(--bg);resize:vertical;word-break:break-all}
+.pp-dialog-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.pp-dialog-msg{flex:1 1 100%;font-size:12px;color:var(--study-green,#3f7d58);min-height:1em}
+.pp-dialog-msg.is-error{color:var(--red)}
+@media(max-width:620px){
+ .progress-panel{padding:15px 14px 14px;margin-bottom:22px}
+ .pp-head h2{font-size:19px}
+ .pp-big{font-size:32px}
+ .pp-levels{grid-template-columns:1fr;gap:9px}
+ .pp-actions .study-button{flex:1 1 auto}
+ .study-button.pp-continue{flex-basis:100%}
+ .pp-continue small{max-width:100%}
+ .pp-note{margin-left:0;flex-basis:100%;text-align:center}
+}
+</style>
 <noscript><style>.topic-article summary{cursor:default}</style></noscript></head>
 <body id="top">
 <header class="topbar"><div class="top-inner">
@@ -2581,6 +2642,142 @@ setLanguage(language,false);
 for(let item of items)if($(".topic-article",item).open)hydrate(item);
 if(itemById.has(location.hash.slice(1)))openTopic(location.hash.slice(1));
 
+</script>
+<script id="study-progress-js">
+/* Learning progress tracker. Reuses the Atlas study state (readSet/savedSet,
+   localStorage key flezi-atlas-study-v13) defined by the learning shell above. */
+(function(){
+"use strict";
+if(typeof readSet==="undefined"||typeof items==="undefined"||typeof persist!=="function"||typeof filter!=="function")return;
+document.documentElement.classList.add("progress-ready");
+const levelNames=[["AI Application Engineer","Kỹ sư ứng dụng AI"],["Flezi-E3 Level 2","Flezi-E3 Level 2"]];
+const levelItems=levels.map(l=>$$(".curriculum-item",l));
+const subjectInfo=subjects.map(s=>({s,items:$$(".curriculum-item",s),count:$(":scope>summary .lesson-count",s),bar:null}));
+const moduleInfo=$$(".curriculum-module",flezi).map(m=>({m,items:$$(".curriculum-item",m),label:null}));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const done=list=>list.reduce((n,e)=>n+(readSet.has(e.id)?1:0),0);
+
+/* Quick check button in each topic row. */
+const checks=new Map();
+for(const item of items){
+ const summary=$(":scope>.topic-article>summary",item);if(!summary)continue;
+ const b=make("button","progress-check");b.type="button";b.dataset.progressTopic=item.id;
+ summary.insertBefore(b,summary.firstChild);checks.set(item.id,b);
+}
+/* Per-subject bar and per-module counter. */
+for(const info of subjectInfo){const h=$(":scope>summary h4",info.s);if(h){const bar=make("span","subject-bar","<i></i>");h.append(bar);info.bar=bar.firstChild}}
+for(const info of moduleInfo){const h=$(":scope .module-title",info.m);if(h){info.label=make("span","module-progress");h.append(info.label)}}
+
+/* Dashboard panel. */
+const panel=make("section","progress-panel");panel.id="study-progress";
+panel.setAttribute("aria-labelledby","pp-title");
+panel.innerHTML=
+ '<div class="pp-head"><div><div class="eyebrow">'+B("Learning path","Lộ trình học")+'</div><h2 id="pp-title">'+B("Your progress","Tiến độ của bạn")+'</h2></div>'+
+ '<div class="pp-score"><span class="pp-big" id="pp-percent">0%</span><span class="pp-sub" id="pp-count"></span></div></div>'+
+ '<div class="pp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pp-bar"><i></i></div>'+
+ '<div class="pp-levels">'+levels.map((_,i)=>'<div class="pp-level"><b>L'+(i+1)+'</b><div class="pp-bar" title="'+E(levelNames[i][0])+'"><i data-pp-level="'+i+'"></i></div><span data-pp-level-count="'+i+'"></span></div>').join("")+'</div>'+
+ '<div class="pp-actions"><span id="pp-continue-slot"></span>'+
+ btn("pp-unread","Unread only","Chỉ bài chưa học",'aria-pressed="false"')+
+ btn("pp-export","Export","Xuất tiến độ")+btn("pp-import","Import","Nhập tiến độ")+
+ '<span class="pp-note" id="study-storage"></span></div>';
+($(".hero")||flezi).after(panel);
+
+/* Export / import dialog: a portable code so progress can move between devices. */
+const dlg=make("dialog","pp-dialog");
+dlg.innerHTML='<h3 id="pp-dlg-title"></h3><p id="pp-dlg-hint"></p><textarea id="pp-dlg-text" spellcheck="false" autocomplete="off"></textarea>'+
+ '<div class="pp-dialog-actions"><span class="pp-dialog-msg" id="pp-dlg-msg" role="status"></span>'+
+ '<button type="button" class="study-button" data-pp-dlg="primary"></button><button type="button" class="study-button" data-pp-dlg="close">'+B("Close","Đóng")+'</button></div>';
+document.body.append(dlg);
+let dlgMode="export";
+function exportCode(){return "FLEZI1."+btoa(JSON.stringify({r:[...readSet],s:[...savedSet],l:state.last||""}))}
+function openDialog(mode){
+ dlgMode=mode;const text=$("#pp-dlg-text",dlg),msg=$("#pp-dlg-msg",dlg);msg.textContent="";msg.classList.remove("is-error");
+ if(mode==="export"){
+  $("#pp-dlg-title",dlg).innerHTML=B("Export progress","Xuất tiến độ");
+  $("#pp-dlg-hint",dlg).innerHTML=B("Copy this code and paste it into Import on another device or browser.","Sao chép mã này rồi dán vào mục Nhập tiến độ trên thiết bị hoặc trình duyệt khác.");
+  text.value=exportCode();text.readOnly=true;$("[data-pp-dlg=primary]",dlg).innerHTML=B("Copy code","Sao chép mã");
+ }else{
+  $("#pp-dlg-title",dlg).innerHTML=B("Import progress","Nhập tiến độ");
+  $("#pp-dlg-hint",dlg).innerHTML=B("Paste a code exported from another device. Topics are added to your current progress; nothing is removed.","Dán mã đã xuất từ thiết bị khác. Bài trong mã được cộng thêm vào tiến độ hiện tại, không xoá gì.");
+  text.value="";text.readOnly=false;$("[data-pp-dlg=primary]",dlg).innerHTML=B("Import","Nhập");
+ }
+ if(!dlg.open)dlg.showModal();
+ if(mode==="export"){text.focus();text.select()}else text.focus();
+}
+async function dialogPrimary(){
+ const text=$("#pp-dlg-text",dlg),msg=$("#pp-dlg-msg",dlg);msg.classList.remove("is-error");
+ if(dlgMode==="export"){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text.value);ok=true}catch{}
+  if(!ok){text.focus();text.select();try{ok=document.execCommand("copy")}catch{}}
+  msg.textContent=ok?L("Copied!","Đã sao chép!"):L("Select the code and copy it manually.","Hãy chọn đoạn mã và sao chép thủ công.");
+  return;
+ }
+ let raw=text.value.trim(),obj=null;
+ try{if(raw.startsWith("FLEZI1."))raw=atob(raw.slice(7));obj=JSON.parse(raw)}catch{}
+ const r=Array.isArray(obj?.r)?obj.r:Array.isArray(obj?.read)?obj.read:null;
+ if(!r){msg.classList.add("is-error");msg.textContent=L("This code is not valid.","Mã không hợp lệ.");return}
+ const s=Array.isArray(obj.s)?obj.s:Array.isArray(obj.saved)?obj.saved:[];
+ let addR=0,addS=0;
+ for(const id of r)if(typeof id==="string"&&itemById.has(id)&&!readSet.has(id)){readSet.add(id);addR++}
+ for(const id of s)if(typeof id==="string"&&itemById.has(id)&&!savedSet.has(id)){savedSet.add(id);addS++}
+ const last=obj.l||obj.last;if(typeof last==="string"&&itemById.has(last)&&!state.last)state.last=last;
+ persist();for(const item of items)syncItem(item);filter();
+ msg.textContent=L("Imported: +"+addR+" read, +"+addS+" bookmarked.","Đã nhập: +"+addR+" bài đã học, +"+addS+" bài đã lưu.");
+}
+dlg.addEventListener("click",e=>{const b=e.target.closest("[data-pp-dlg]");if(!b)return;if(b.dataset.ppDlg==="close")dlg.close();else dialogPrimary()});
+
+/* Next topic to study: first unread from the last visited topic onwards, else first unread overall. */
+function nextTopic(){
+ const start=Math.max(0,items.findIndex(e=>e.id===state.last));
+ for(let i=start;i<items.length;i++)if(!readSet.has(items[i].id))return items[i];
+ for(let i=0;i<start;i++)if(!readSet.has(items[i].id))return items[i];
+ return null;
+}
+
+function refresh(){
+ const total=items.length,read=done(items),p=pct(read,total);
+ $("#pp-percent").textContent=p+"%";
+ $("#pp-count").textContent=L(read+" / "+total+" topics","Đã học "+read+" / "+total+" bài");
+ const bar=$("#pp-bar");bar.firstChild.style.width=p+"%";bar.setAttribute("aria-valuenow",String(p));bar.setAttribute("aria-label",L("Overall progress","Tiến độ tổng"));
+ levelItems.forEach((list,i)=>{const r=done(list);$('[data-pp-level="'+i+'"]',panel).style.width=pct(r,list.length)+"%";$('[data-pp-level-count="'+i+'"]',panel).textContent=r+"/"+list.length});
+ for(const info of subjectInfo){
+  const r=done(info.items),n=info.items.length;
+  if(info.count){info.count.textContent=r+"/"+n;const a=L(r+" of "+n+" topics read","Đã học "+r+"/"+n+" chủ đề");info.count.setAttribute("aria-label",a);info.count.dataset.ariaEn=r+" of "+n+" topics read";info.count.dataset.ariaVi="Đã học "+r+"/"+n+" chủ đề"}
+  if(info.bar)info.bar.style.width=pct(r,n)+"%";
+  info.s.classList.toggle("subject-done",n>0&&r===n);
+ }
+ for(const info of moduleInfo)if(info.label){const r=done(info.items),n=info.items.length;info.label.textContent=(r===n&&n?"✓ ":"")+r+"/"+n;info.label.classList.toggle("is-done",r===n&&n>0)}
+ for(const [id,b] of checks){const on=readSet.has(id);b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?L("Mark as not studied","Bỏ đánh dấu đã học"):L("Mark as studied","Đánh dấu đã học"))}
+ const next=nextTopic(),slot=$("#pp-continue-slot");
+ slot.innerHTML=next?'<button type="button" class="study-button pp-continue" data-study-action="continue" data-target="'+E(next.id)+'">'+B(read?"Continue learning →":"Start learning →",read?"Học tiếp →":"Bắt đầu học →")+'<small>'+B(next.dataset.title,next.dataset.titleVi||next.dataset.title)+'</small></button>'
+  :'<span class="pp-done">'+B("🎉 All topics completed","🎉 Đã hoàn thành tất cả bài")+'</span>';
+ slot.style.display=next?"contents":"";
+ const u=$("[data-study-action=pp-unread]",panel);u.setAttribute("aria-pressed",String(scope==="unread"));
+ updateStorageNote();
+}
+let queued=false;
+function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh()})}
+/* Re-render whenever the shell saves state or re-filters (search, language, bookmarks). */
+const basePersist=persist;persist=function(){basePersist.apply(this,arguments);schedule()};
+const baseFilter=filter;filter=function(){baseFilter.apply(this,arguments);schedule()};
+
+/* Capture phase: the check sits inside <summary>, so cancel the native open/close toggle. */
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".progress-check");if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const id=b.dataset.progressTopic;readSet.has(id)?readSet.delete(id):readSet.add(id);
+ persist();syncItem(itemById.get(id));filter();
+},true);
+panel.addEventListener("click",e=>{
+ const a=e.target.closest("[data-study-action]");if(!a)return;const cmd=a.dataset.studyAction;
+ if(cmd==="pp-unread"){scope=scope==="unread"?"all":"unread";filter()}
+ else if(cmd==="pp-export")openDialog("export");
+ else if(cmd==="pp-import")openDialog("import");
+});
+for(const item of items)syncItem(item);
+refresh();
+})();
 </script>
 </body>
 
